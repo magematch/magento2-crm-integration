@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Rameera_CrmIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\CrmIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Rameera\CrmIntegration\Component\ContactComposite">
+        <arguments>
+            <argument name="actions" xsi:type="array">
+                <item name="create" xsi:type="object">Rameera\CrmIntegration\Service\Action\CreateFactory</item>
+                <item name="update" xsi:type="object">Rameera\CrmIntegration\Service\Action\UpdateFactory</item>
+                <item name="search" xsi:type="object">Rameera\CrmIntegration\Service\Action\SearchFactory</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Logger Handlers -->
+    <virtualType name="CrmRequestHandler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/crm.log</argument>
+            <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Custom Logger  -->
+    <virtualType name="CrmRequestLogger" type="Monolog\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">crm</argument>
+            <argument name="handlers"  xsi:type="array">
+                <item name="system" xsi:type="object">CrmRequestHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Logger Injection -->
+    <virtualType name="CrmRequestAdapter" type="Rameera\Integration\HTTP\Client\Curl">
+        <arguments>
+            <argument name="logger" xsi:type="object">CrmRequestLogger</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="CrmAccessToken" type="Rameera\CrmIntegration\Service\CreateAccessToken">
+        <arguments>
+            <argument name="curl" xsi:type="object">CrmRequestAdapter</argument>
+            <argument name="setting" xsi:type="object">Rameera\CrmIntegration\Configuration\Setting</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Rameera\CrmIntegration\Adapter\Contact">
+        <arguments>
+            <argument name="accessToken" xsi:type="object">CrmAccessToken</argument>
+            <argument name="client" xsi:type="object">CrmRequestAdapter</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Variable\Model\Config\Structure\AvailableVariables">
+        <arguments>
+            <argument name="configPaths" xsi:type="array">
+                <item name="crm_integration/contact_payload" xsi:type="array">
+                    <item name="crm_integration/contact_payload/currency" xsi:type="string">1</item>
+                    <item name="crm_integration/contact_payload/company_code" xsi:type="string">1</item>
+                    <item name="crm_integration/contact_payload/customer_group_primary_key" xsi:type="string">1</item>
+                    <item name="crm_integration/contact_payload/tax_group_primary_key" xsi:type="string">1</item>
+                    <item name="crm_integration/contact_payload/language" xsi:type="string">1</item>
+                    <item name="crm_integration/contact_payload/dlx_externalsystem" xsi:type="string">1</item>
+                    <item name="crm_integration/contact_payload/dlx_registrationbanner" xsi:type="string">1</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

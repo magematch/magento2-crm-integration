@@ -1,0 +1,38 @@
+{
+    "name": "magematch/magento2-crm-integration",
+    "description": "Magento 2 CRM integration module for contact sync, request formatting, and access-token based API actions.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "MageMatch",
+            "email": "arjundhiman90@gmail.com",
+            "homepage": "https://magematch.com"
+        }
+    ],
+    "require": {
+        "php": "^8.1 || ^8.2 || ^8.3 || ^8.4",
+        "magento/framework": "^103.0",
+        "magematch/magento2-integration": "^1.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Rameera\\CrmIntegration\\": ""
+        }
+    },
+    "keywords": [
+        "magento",
+        "magento2",
+        "crm",
+        "integration",
+        "customer-sync"
+    ],
+    "support": {
+        "issues": "https://github.com/magematch/magento2-crm-integration/issues",
+        "docs": "https://github.com/magematch/magento2-crm-integration#readme"
+    },
+    "homepage": "https://github.com/magematch/magento2-crm-integration"
+}

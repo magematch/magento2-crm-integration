@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Rameera_CrmIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\CrmIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="crm_integration" type="text" sortOrder="250" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>CRM Integration Settings</label>
+            <tab>rameera_integration</tab>
+            <resource>Rameera_CrmIntegration::crm_integration</resource>
+            <group id="access_token" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Access Token Settings</label>
+                <field id="base_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Base URL</label>
+                </field>
+                <field id="auth_endpoint_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Authentication Endpoint</label>
+                </field>
+                <field id="client_id" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Client ID</label>
+                </field>
+                <field id="client_secret" translate="label" type="obscure" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                    <label>Client Secret</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+                <field id="grant_type" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Grant Type</label>
+                </field>
+            </group>
+            <group id="contacts" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>CRM Customer Settings</label>
+                <field id="enabled" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Sync Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="base_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Base URL</label>
+                </field>
+                <field id="scope" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Access Scope</label>
+                </field>
+                <field id="create_endpoint_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Create Customer Endpoint URL</label>
+                </field>
+                <field id="update_endpoint_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Update Customer Endpoint URL</label>
+                </field>
+                <field id="search_endpoint_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Search Customer Endpoint URL</label>
+                </field>
+                <field id="update_custom_attr_endpoint_url" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Update Customer Custom Attributes Endpoint URL</label>
+                </field>
+            </group>
+            <group id="contact_payload" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>CRM Customer Payload Configurations</label>
+                <field id="currency" type="select" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Currency</label>
+                    <source_model>Magento\Config\Model\Config\Source\Locale\Currency\All</source_model>
+                </field>
+                <field id="company_code" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Company Code</label>
+                </field>
+                <field id="customer_group_primary_key" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Customer Group Primary Key</label>
+                </field>
+                <field id="tax_group_primary_key" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Tax Group Primary Key</label>
+                </field>
+                <field id="language" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Language</label>
+                </field>
+                <field id="dlx_externalsystem" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>DLX Externalsystem</label>
+                </field>
+                <field id="dlx_registrationbanner" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>DLX Registrationbanner</label>
+                </field>
+            </group>
+            <group id="contact_search_query" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>CRM Customer Search query</label>
+                <group id="by_email" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>By Email address</label>
+                    <field id="select" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Select</label>
+                    </field>
+                    <field id="expand" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Expand</label>
+                    </field>
+                    <field id="filter" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Filter</label>
+                    </field>
+                </group>
+                <group id="by_crm_id" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>By CRM ID</label>
+                    <field id="select" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Select</label>
+                    </field>
+                    <field id="expand" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Expand</label>
+                    </field>
+                    <field id="filter" type="text" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Filter</label>
+                    </field>
+                </group>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<!--
+/**
+ * Rameera_CrmIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\CrmIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Rameera_CrmIntegration">
+        <sequence>
+            <module name="Rameera_Integration"/>
+        </sequence>
+    </module>
+</config>

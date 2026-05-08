@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Rameera_CrmIntegration
+ *
+ * @category  MageMatch
+ * @package   Rameera\CrmIntegration
+ * @author    MageMatch <arjundhiman90@gmail.com>
+ * @copyright 2024 MageMatch
+ * @license   MIT
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <crm_integration>
+            <access_token>
+                <base_url>https://login.microsoftonline.com</base_url>
+                <client_secret backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <auth_endpoint_url>94cd3284-d499-4a3a-aaa6-b9ce5cb56bcf/oauth2/v2.0/token</auth_endpoint_url>
+                <grant_type>client_credentials</grant_type>
+            </access_token>
+            <contacts>
+                <enabled>0</enabled>
+                <base_url>https://hudsoncrmsatsandbox.api.crm4.dynamics.com</base_url>
+                <scope>https://hudsoncrmsatsandbox.crm4.dynamics.com/.default</scope>
+                <create_endpoint_url>api/data/v9.2/contacts</create_endpoint_url>
+                <update_endpoint_url>api/data/v9.2/contacts({{CONTACT_ID}})</update_endpoint_url>
+                <search_endpoint_url>api/data/v9.2/contacts</search_endpoint_url>
+                <update_custom_attr_endpoint_url>api/data/v9.2/dlx_externalids({{CONTACT_ID}})</update_custom_attr_endpoint_url>
+            </contacts>
+            <contact_payload>
+                <currency>EUR</currency>
+                <company_code>MT01</company_code>
+                <customer_group_primary_key>MT01B2C</customer_group_primary_key>
+                <tax_group_primary_key>MT01C-DOM</tax_group_primary_key>
+                <language>192350009</language>
+                <dlx_externalsystem>859460001</dlx_externalsystem>
+                <dlx_registrationbanner>859460002</dlx_registrationbanner>
+            </contact_payload>
+            <contact_search_query>
+                <by_email>
+                    <select>contactid,firstname,lastname,msdyn_sellable</select>
+                    <expand>msdyn_company($select = cdm_companycode)</expand>
+                    <filter>(emailaddress1 eq '{{EMAIL}}' and statecode eq 0) and (msdyn_company / cdm_companycode eq '{{config path="crm_integration/contact_payload/company_code"}}')</filter>
+                </by_email>
+                <by_crm_id>
+                    <select>firstname,lastname,contactid,msdyn_sellable</select>
+                    <expand>msdyn_company($select = cdm_companycode)</expand>
+                    <filter>(contactid eq '{{CRM_ID}}' and statecode eq 0) and (msdyn_company / cdm_companycode eq '{{config path="crm_integration/contact_payload/company_code"}}')</filter>
+                </by_crm_id>
+            </contact_search_query>
+        </crm_integration>
+    </default>
+</config>
